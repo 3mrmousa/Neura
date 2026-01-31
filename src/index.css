@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-linear-to-r from-[#0F172A] to-[#1E293B] text-[#E5E7EB];
+  }
+}
+
+@layer components {
+  .primary-text {
+    @apply text-[#E5E7EB];
+  }
+
+  .muted-text {
+    @apply text-[#94A3B8];
+  }
+
+  .primary-gradient {
+    @apply bg-linear-to-r from-[#06B6D4] to-[#3B82F6];
+  }
+
+  .btn-primary {
+    @apply bg-linear-to-r from-cyan-500 to-blue-500 
+           text-white font-semibold
+           px-6 py-3 rounded-xl cursor-pointer
+           transition-all duration-300
+           hover:scale-105 hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border border-white/30 
+           text-white font-semibold
+           px-6 py-3 rounded-xl cursor-pointer
+           transition-all duration-300
+           hover:bg-white/10 hover:scale-105 hover:shadow-lg;
+  }
+
+  .card-surface {
+    @apply bg-[#111827] shadow-[0_20px_40px_-15px_rgba(6,182,212,0.25)] 
+           rounded-2xl p-7 border border-white/10 max-w-75
+          flex flex-col justify-between items-start hover:shadow-[0_25px_50px_-12px_rgba(6,182,212,0.3)]
+            duration-300;
+  }
+
+  .my-shadow {
+    @apply shadow-[0_25px_50px_-12px_rgba(6,182,212,0.25)];
+  }
+
+  .my-text-shadow {
+    @apply text-shadow-[0_5px_5px_rgba(6,182,212,0.25)];
+  }
+
+  a {
+    @apply inline-block transform hover:text-cyan-400 hover:scale-105 duration-300;
+  }
+
+  .blog-card {
+    @apply shadow-[0_20px_40px_-15px_rgba(6,182,212,0.25)] 
+           rounded-2xl p-5 border border-white/10 bg-[#111827]/1
+          flex flex-col justify-between items-start hover:shadow-[0_25px_50px_-12px_rgba(6,182,212,0.3)]
+            duration-300;
+  }
+
+  .blog-image {
+    @apply w-full min-h-40 object-cover rounded-t-2xl mb-4;
+  }
+}
