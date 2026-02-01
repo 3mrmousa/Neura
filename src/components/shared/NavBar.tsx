@@ -4,7 +4,6 @@ import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link, useNavigate } from "react-router-dom";
 
-
 function NavBar() {
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
 
@@ -13,10 +12,10 @@ function NavBar() {
   const navigateTo = (sectionId: string) => {
     navigat("/");
     setTimeout(() => {
-        const section = document.getElementById(sectionId);
-        section?.scrollIntoView({ behavior: "smooth" });
+      const section = document.getElementById(sectionId);
+      section?.scrollIntoView({ behavior: "smooth" });
     }, 100);
-  }
+  };
 
   return (
     <>
@@ -84,13 +83,21 @@ function NavBar() {
           <div className="fixed inset-0 z-100 bg-black/30 backdrop-blur-md flex justify-center items-center">
             <ul className="flex flex-col gap-8 text-white text-2xl text-center">
               <li
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => {
+                  navigateTo((e.currentTarget as HTMLElement).dataset.section!);
+                  setMenuOpen(false);
+                }}
+                data-section="features"
                 className="cursor-pointer hover:text-cyan-400"
               >
                 Features
               </li>
               <li
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => {
+                  navigateTo((e.currentTarget as HTMLElement).dataset.section!);
+                  setMenuOpen(false);
+                }}
+                data-section="pricing"
                 className="cursor-pointer hover:text-cyan-400"
               >
                 Pricing
@@ -99,13 +106,7 @@ function NavBar() {
                 onClick={() => setMenuOpen(false)}
                 className="cursor-pointer hover:text-cyan-400"
               >
-                About
-              </li>
-              <li
-                onClick={() => setMenuOpen(false)}
-                className="cursor-pointer hover:text-cyan-400"
-              >
-                Blog
+                <Link to="/blog">Blog</Link>
               </li>
             </ul>
             <FontAwesomeIcon
