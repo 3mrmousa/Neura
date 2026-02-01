@@ -30,8 +30,8 @@ function LandingPage() {
 
       {/* Feature Sections */}
       <section id="features" className="features flex flex-col items-center justify-center mb-50">
-        <h2 className="text-5xl text-center font-bold mb-8 max-w-100 md:max-w-full">
-          Powerful Platform{" "}
+        <h2 className="text-5xl text-center font-bold mb-8 max-w-80 md:max-w-full">
+          Powerful Platform <br />
           <span
             className="text-cyan-300
           my-text-shadow"
